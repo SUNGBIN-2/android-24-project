@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F131A">
+
+    <!-- 상단바 -->
+    <LinearLayout
+        android:id="@+id/top_bar"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/btn_back"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:src="@drawable/ic_back"/>
+
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="주행 및 진단 기록"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:textColor="#FFFFFF"
+            android:gravity="center"/>
+    </LinearLayout>
+
+    <!-- 상단 탭 -->
+    <LinearLayout
+        android:id="@+id/top_tab"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:background="#141923"
+        android:orientation="horizontal"
+        android:padding="6dp"
+        app:layout_constraintTop_toBottomOf="@id/top_bar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/tab_drive"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="주행 기록"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:background="#1F2430"/>
+
+        <TextView
+            android:id="@+id/tab_codes"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="오류 코드 기록"
+            android:textColor="#657080"/>
+    </LinearLayout>
+
+    <!-- 기간 필터 (주간/월간/연간/전체) -->
+    <LinearLayout
+        android:id="@+id/filter_tab"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/top_tab"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/filter_week"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="주간"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#4D79FF"
+            android:padding="10dp"/>
+
+        <TextView
+            android:id="@+id/filter_month"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="월간"
+            android:textSize="14sp"
+            android:textColor="#657080"
+            android:padding="10dp"/>
+
+        <TextView
+            android:id="@+id/filter_year"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="연간"
+            android:textSize="14sp"
+            android:textColor="#657080"
+            android:padding="10dp"/>
+
+        <TextView
+            android:id="@+id/filter_total"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="전체"
+            android:textSize="14sp"
+            android:textColor="#657080"
+            android:padding="10dp"/>
+    </LinearLayout>
+
+    <!-- 스크롤 영역 -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll_view"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/filter_tab"
+        app:layout_constraintBottom_toTopOf="@id/bottom_nav"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp">
+
+            <!-- 평균 연비 카드 -->
+            <LinearLayout
+                android:id="@+id/card_fuel_eff"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#151A23"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:text="평균 연비"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#AEB5C2"
+                    android:textSize="14sp"/>
+
+                <TextView
+                    android:id="@+id/tv_avg_eff"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="15.2 km/L"
+                    android:textColor="#FFFFFF"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:paddingTop="4dp"/>
+
+                <TextView
+                    android:id="@+id/tv_eff_change"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="이번 주 +5.2%"
+                    android:textColor="#4D79FF"
+                    android:textSize="14sp"
+                    android:paddingBottom="12dp"/>
+
+                <!-- 그래프 영역 (이미지/커스텀뷰로 변경 가능) -->
+                <ImageView
+                    android:id="@+id/img_eff_graph"
+                    android:layout_width="match_parent"
+                    android:layout_height="250dp"
+                    android:src="@drawable/sample_line_graph"
+                    android:scaleType="centerCrop"/>
+            </LinearLayout>
+
+            <!-- 주행 거리 카드 -->
+            <LinearLayout
+                android:id="@+id/card_distance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#151A23"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:text="주행 거리"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#AEB5C2"
+                    android:textSize="14sp"/>
+
+                <TextView
+                    android:id="@+id/tv_total_km"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="1,230 km"
+                    android:textColor="#FFFFFF"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:paddingTop="4dp"/>
+
+                <TextView
+                    android:id="@+id/tv_km_change"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="이번 주 +8.1%"
+                    android:textColor="#4D79FF"
+                    android:textSize="14sp"
+                    android:paddingBottom="12dp"/>
+
+                <com.example.obd_view.WeeklyBarGraphView
+                    android:id="@+id/weekly_graph"
+                    android:layout_width="match_parent"
+                    android:layout_height="180dp"
+                    android:layout_marginTop="12dp"/>
+            </LinearLayout>
+
+            <!-- 주행 이력 목록 -->
+            <TextView
+                android:text="주행 이력"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:padding="8dp"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recycler_history"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- 하단 네비 -->
+    <LinearLayout
+        android:id="@+id/bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:background="#11151E"
+        android:orientation="horizontal"
+        android:gravity="center"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:id="@+id/nav_dashboard"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_nav_dashboard_inactive"/>
+            <TextView
+                android:text="대시보드"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#788099"
+                android:textSize="12sp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_analysis"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_nav_analysis_inactive"/>
+            <TextView
+                android:text="분석"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#788099"
+                android:textSize="12sp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_history"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_nav_history_active"/>
+            <TextView
+                android:text="기록"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#4D79FF"
+                android:textSize="12sp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_settings"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_nav_setting_inactive"/>
+            <TextView
+                android:text="설정"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#788099"
+                android:textSize="12sp"/>
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#10131A"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- 🚗 제목 -->
+        <TextView
+            android:id="@+id/titleText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🚗 OBD - 서버 연결 매체"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:gravity="center"
+            android:layout_marginBottom="16dp" />
+
+        <!-- 📄 설명 텍스트 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Connect to an OBD device via Bluetooth and transmit vehicle data to a designated server."
+            android:textSize="14sp"
+            android:textColor="#A0AEC0"
+            android:gravity="center"
+            android:layout_marginBottom="20dp" />
+
+        <!-- ⚙️ Request Settings -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#1E293B"
+            android:padding="16dp"
+            android:layout_marginBottom="20dp"
+            android:elevation="4dp"
+            android:backgroundTint="#1E293B">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Request Settings"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="10dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Method: POST"
+                android:textColor="#CBD5E1"
+                android:textSize="14sp"
+                android:layout_marginBottom="5dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="URL: http://192.168.0.84:8000/obd"
+                android:textColor="#CBD5E1"
+                android:textSize="14sp"
+                android:layout_marginBottom="5dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Headers: Content-Type: application/json"
+                android:textColor="#CBD5E1"
+                android:textSize="14sp"
+                android:layout_marginBottom="5dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Body: {&quot;rpm&quot;: 2300, &quot;speed&quot;: 55, &quot;temp&quot;: 74}"
+                android:textColor="#CBD5E1"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- 🔵 블루투스 상태 -->
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="현재 상태: 연결 안 됨"
+            android:textSize="16sp"
+            android:textColor="#FF5555"
+            android:gravity="center"
+            android:layout_marginBottom="16dp" />
+
+        <!-- 🔘 버튼 영역 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btnSearch"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔍 블루투스 검색"
+                android:layout_marginEnd="10dp"
+                android:backgroundTint="#2563EB"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnConnect"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔗 연결 시도"
+                android:backgroundTint="#16A34A"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+        <!-- 🌐 서버 전송 버튼 -->
+        <Button
+            android:id="@+id/sendBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🌐 서버로 데이터 전송"
+            android:backgroundTint="#3B82F6"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:layout_marginBottom="20dp" />
+
+        <!-- 💬 서버 응답 -->
+        <TextView
+            android:id="@+id/responseText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="서버 응답: 없음"
+            android:textSize="15sp"
+            android:textColor="#FFFFFF"
+            android:gravity="center"
+            android:background="#1F2937"
+            android:padding="15dp"
+            android:layout_marginHorizontal="10dp"
+            android:elevation="3dp" />
+
+    </LinearLayout>
+</ScrollView>
